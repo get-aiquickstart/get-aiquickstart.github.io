@@ -43,28 +43,28 @@ export default defineConfig({
           items: [
             {
               label: "Onboarding",
-              slug: "curriculum/onboarding",
+              slug: "groq_curriculum/onboarding",
             },
             {
               label: "Python Development",
-              slug: "curriculum/python_development",
+              slug: "groq_curriculum/python_development",
             },
             {
-              label: "GitHub Models",
-              slug: "curriculum/github_models",
+              label: "Groq",
+              slug: "groq_curriculum/groq",
             },
             {
-              label: "OpenAI SDK",
-              slug: "curriculum/openai_sdk",
+              label: "Using SDKs",
+              slug: "groq_curriculum/using_sdks",
             },
-            {
-              label: "Chat History",
-              slug: "curriculum/chat_history",
-            },
-            {
-              label: "LangChain (in progress)",
-              slug: "curriculum/langchain",
-            }
+            // {
+            //   label: "Chat History",
+            //   slug: "curriculum/chat_history",
+            // },
+            // {
+            //   label: "LangChain (in progress)",
+            //   slug: "curriculum/langchain",
+            // }
           ]
         }
       ],

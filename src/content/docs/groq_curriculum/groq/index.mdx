@@ -1,0 +1,155 @@
+---
+title: Groq
+description: Exploring Groq 
+---
+
+import groq_start_building from "../../../../assets/groq/groq_start_building.png";
+import groq_create_account from "../../../../assets/groq/groq_create_account.png";
+import groq_console_models from "../../../../assets/groq/groq_console_models.png";
+import groq_playground from "../../../../assets/groq/groq_playground.png";
+import groq_rate_limits from "../../../../assets/groq/groq_rate_limits.png";
+import groq_playground_user from "../../../../assets/groq/groq_playground_user.png";
+import groq_playground_assistant from "../../../../assets/groq/groq_playground_assistant.png";
+import groq_playground_response from "../../../../assets/groq/groq_playground_response.png";
+import groq_parameters_icon from "../../../../assets/groq/groq_parameters_icon.png";
+import groq_parameters_sidebar from "../../../../assets/groq/groq_parameters_sidebar.png";
+import groq_temperature_topp from "../../../../assets/groq/groq_temperature_topp.png";
+import groq_system_prompt from "../../../../assets/groq/groq_system_prompt.png";
+import groq_customer_service from "../../../../assets/groq/groq_customer_service.png";
+import groq_dashboard_metrics from "../../../../assets/groq/groq_dashboard_metrics.png";
+import groq_dashboard_logs from "../../../../assets/groq/groq_dashboard_logs.png";
+
+In this module, we will explore Groq (pronounced like "Grok", but spelled with a "q"), which hosts LLM models including a free tier.
+
+You can sign up for the Groq free tier by going to [https://groq.com](https://groq.com) and click the **START BUILDING** button in the upper right corner.
+
+<img src={groq_start_building.src} />
+
+On the next page, you'll be able to create a new account with an existing GitHub or Google account.
+
+<img src={groq_create_account.src} />
+
+## Exploring the GroqCloud Models
+
+Upon logging in, you will be taken to the GroqCloud console.  Here you can see a list of the various models available.  These include the GPT OSS models, Qwen, and Whisper for speech to text.
+
+<img src={groq_console_models.src} />
+
+> Note:
+>
+> Groq does not host embedding models, which are essential for RAG (Retrieval Augmented Generation).  If you need embedding models you can use [Voyage AI](https://www.voyageai.com/) from MongoDB or host them locally with [Microsoft Foundry Local](https://foundrylocal.ai) or [Ollama](https://ollama.com).
+> You can also use [OpenAI](https://openai.com)'s embedding models.  These are not free, but they are very inexpensive, currently $0.02 USD per million tokens for the small model.
+
+Click on a model.  For example GPT OSS 20B.  This will bring up the playground where you can interact with the model using a ChatGPT-like user interface on the left side of the page.
+
+<img src={groq_playground.src} />
+
+## Rate Limits
+
+Before we start experimenting with the model, let's take a look at the rate limits.  Groq is generously hosting these models for free, but serving LLMs is not free.  Therefore, it is necessary to enforce rate limits to ensure everyone can get started use the free tier.  While you can't run a startup on the free tier, it's more than enough to get started.
+
+Visit the rate limits for the free tier at [https://console.groq.com/docs/rate-limits](https://console.groq.com/docs/rate-limits). (You may need to scroll down a bit to see them.)
+
+<img src={groq_rate_limits.src} />
+
+Make sure the tab at the top for **Free Plan Limits** is selected.
+
+The acronyms for the column headers are:
+* **RPM** - **R**equests **P**er **M**inute
+* **RPD** - **R**equests **P**er **D**ay
+* **TPM** - **T**okens **P**er **M**inute
+* **TPD** - **T**okens **P**er **D**ay 
+
+The last two are for the text to speech models we won't be looking at in this workshop.
+* **ASH** - **A**udio **S**econds per **H**our
+* **ASD** - **A**udio **S**econds per **D**ay 
+
+#### Requests and Tokens
+The request is sending a prompt to a model.  Most of the models you can send up to 10 requests per minute and up to 100 requests per day.  Recall from the previous module that tokens are the currency of LLMs.  The prompt is converted to tokens and sent to the LLM for processing.  The response is generated as tokens and converted back to text which is consumed by the client application.  Each model has a limit on the number of tokens that can be used per minute, and per day.
+
+## Chat With a Model
+
+Go back to the playground.  On the left side of the page, click in the **USER** box with the text "Enter user message" (1) and type a prompt such as 
+
+`How many US cities have NFL teams?`
+
+Click the **Submit** button, or press *Ctrl + Enter* - *Cmd + Return* on macOS - (2) to send the prompt.
+
+<img src={groq_playground_user.src} />
+
+Groq will display the response in an **ASSISTANT** box (3).  You can collapse the **Reasoning** section (4).  It won't be covered in this workshop.
+
+<img src={groq_playground_assistant.src} />
+
+The response says there are 29 cities which are home to at least one NFL franchise.  The NFL, as of writing, has 32 teams so some cities have more than one team.  Also, note that the model is using the larger metro area when a team plays in a smaller suburb of a larger city.
+
+Which city/metro area has the largest population?  Let's ask Groq.
+
+<img src={groq_playground_response.src} />
+
+It turns out that New York City, including East Rutherford, NJ, followed by the Los Angeles metro area are the two largest population centers with NFL teams (5).  
+
+Take a look at the right side of the page.  This is the Python code to replicate the conversation in the chat window (6).  Notice the `messages` variable stores all of the prompts and responses from the conversation.  You'll learn more about this code in following modules.
+
+## Model Parameters
+
+First, click on the settings icon in the upper right of the playground, just the the right of the **Hide code** button.
+
+<img src={groq_parameters_icon.src} />
+
+This will display the model parameters sidebar.
+
+<img src={groq_parameters_sidebar.src} />
+
+#### Temperature and Top P
+
+There are a number of parameters that you can use to control the tone of the response.  Some of these, like **Max Completion Tokens** are self-explanatory.  It limits the number of tokens used to generate a response which can be useful when you are working within the rate limts of the Groq free tier.
+
+Two other parameters are often used.  The first is Temperature.  The Temperature parameter controls the "creativity" or how random the model's responses are.  This is generally a number between 0 and 1 inclusive.  The maximum value for Temperature is 2.  However, values over 1, especially values over 1.5, have limited use cases.  A higher temperature will result in more random responses while a lower temperature will generate more predictable repsonses.
+
+Scroll down to the bottom of the parameters side bar and expand the **Advanced** section.  Notice the **Top P** parameter.  While generating a response, the LLM will, based on the Temperature, randomly select tokens from a pool that are most likely to follow the tokens already in the response.  Top P determines the size of the pool of candidate tokens.  This is also a number between 0 and 1 inclusive.  For example, if Top P is set to 0.5, the model will only consider the top 50% of the pool of candidate tokens.
+
+Temperature and Top P work together to control the creativity and diversity of the response.  A high Temperature and Top P will generate a very creative response, for example short stories.  At the other end of the spectrum, low values will be very formal like you might want for legal documents.
+
+For this demo, set the values in the parameters sidebar as follows:
+* **Temperature**: `0.3`
+* **Max Completion Tokens**: `1000`
+* **Top P**: `0.7`
+
+<img src={groq_temperature_topp.src} />
+
+##### System message
+
+In addition to the parameters, you can set a system message that will give the LLM instructions for the chat.  In the GitHub repository the file `03_groq/customer_service_prompt.txt` contains a system prompt for a customer service assistant.
+
+Click the **Clear** button at the bottom on the chat in playground.  Then paste the contents of `customer_service_prompt.txt` into the **SYSTEM** box.
+
+<img src={groq_system_prompt.src} />
+
+Notice what the system prompt contains:
+
+* Goals such as "greet the customer", "acknowledge their concern" and "provide clear, step-by-step help"
+* Rules: "use a friendly and professional tone" and "apologize when appropriate"
+* Restrictions: "if you don't know the answer, offer to escalate or find more information"
+
+In the **USER** box, type the prompt 
+
+`I was charged twice for the same item. What do I do?`
+
+And click **Submit**
+
+<img src={groq_customer_service.src} />
+
+## Monitoring Usage
+
+At the risk of repeating myself, the free tier of Groq (and other services) is limited and gives you only enough tokens for experimentation and following tutorials.  To keep a close eye on how much you are consuming, Groq offers a dashboard at [https://console.groq.com/dashboard](https://console.groq.com/dashboard).
+
+The two more useful screens are going to be for metrics.  This shows you the number of requests and their status codes.  It will also show you the number of tokens used.  
+
+<img src={groq_dashboard_metrics.src} />
+
+As you can see, running using the dashboard while writing this module has consumed about 4% of the limit for the gpt-oss-120b model.
+
+Another useful screen, is logs.  This gives you detailed information about each request.
+
+<img src={groq_dashboard_logs.src} />
