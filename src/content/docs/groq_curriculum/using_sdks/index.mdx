@@ -2,3 +2,41 @@
 title: Using SDKs
 description: Developing generative AI applications with the Groq and OpenAI SDKs 
 ---
+
+import groq_api_keys from "../../../../assets/groq/groq_api_keys.png";
+import groq_create_key from "../../../../assets/groq/groq_create_key.png";
+import groq_copy_key from "../../../../assets/groq/groq_copy_key.png";
+
+Experimenting with the playground lets you see the power and possibility of Large Language Models and generative AI. To integrate that same power and possibility into your applications, you'll need to write code against an API.  Groq exposes a REST API that you use to bring generative AI into your applications.  Groq's REST API is almost identical to the OpenAI REST API.  The only thing that changes is the endpoint and the API key.  Since this is a REST API, you can access it using almost any programming language that supports HTTP calls.  For popular languages, OpenAI maintains SDKs for .NET, Go, Java, JavaScript, and the choice for this workshop, Python.  These SDKs make integrating the REST API less difficult because you work with language native objects instead of raw HTTP calls.  In addition, Groq maintains its own SDK for Python and JavaScript.  There also 3rd party SDKs for other languages like .NET and Flutter.  We will look at both of these.  Let's start with Groq's SDK.
+
+## Authentication
+
+Before using the Groq SDK, you'll need to generate an API key.  This will be passed in an HTTP header and used to authenticate requests to the SDK and/or API.
+
+In the menu at the top right of the Groq console, if you are logged in, you should see an **API Keys** link.  Click it to be taken to a list of your project API keys.
+
+<img src={groq_api_keys.src} />
+
+Click the **Create API Key** button.
+
+In the modal dialog, give the new API key a name, and select an expiration date.  While it may seem convenient, not setting an expiration date is a security risk and should be avoided.
+
+<img src={groq_create_key.src} />
+
+Click **Submit** to see the new API key.
+
+<img src={groq_copy_key.src} />
+
+Take note of the warning.  The key is only show once for security reasons.  This is your only opportunity to copy it.
+
+## GitHub Secrets
+
+A good place to copy the Groq API key to would be GitHub Secrets.  The best practice for storing sensitive values, such as API keys, it to use an environment variable.
+
+## Groq SDK
+
+Install the `groq` package with `pip`.
+
+```bash
+$ pip install groq
+```
